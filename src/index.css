@@ -1,0 +1,48 @@
+/* ===== Campos obligatorios (components/CampoObligatorio.jsx) ===== */
+.obligatorio {
+  color: #dc2626;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+.leyenda-obligatorios {
+  width: 100%;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  text-align: left;
+}
+
+.leyenda-obligatorios .obligatorio {
+  margin: 0 2px;
+}
+
+/* Asterisco dentro del campo (formularios sin etiqueta): al lado del icono de la izquierda, asi queda igual en
+   todos los campos y no se cruza con el boton de mostrar contrasena de la derecha. El "*" se dibuja en la parte
+   alta de su renglon: el -30% (en vez de -50%) lo baja hasta el centro del campo. */
+.input-group .marca-obligatorio {
+  position: absolute;
+  left: 37px;
+  top: 50%;
+  transform: translateY(-30%);
+  color: #dc2626;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-group.campo-requerido input {
+  padding-left: 54px;
+}
+
+/* Etiqueta encima de los 6 casilleros del codigo de verificacion */
+.etiqueta-codigo {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  text-align: center;
+}

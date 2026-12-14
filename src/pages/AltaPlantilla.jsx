@@ -4,6 +4,7 @@ import axios from "axios";
 import { API_BASE_URL } from "../config";
 import Navbar from "../components/Navbar";
 import { IconArrowLeft, IconCheck } from "../components/icons/Icons";
+import { Asterisco, LeyendaObligatorios } from "../components/CampoObligatorio";
 import "./AltaPlantilla.css";
 
 function AltaPlantilla() {
@@ -83,10 +84,11 @@ function AltaPlantilla() {
                     </div>
 
                     <form onSubmit={handleSubmit} className="alta-plantilla-form">
+                        <LeyendaObligatorios />
 
                         {/* CODIGO */}
                         <div className="campo-grupo">
-                            <label>CÓDIGO <span className="requerido">* Requerido</span></label>
+                            <label>CÓDIGO<Asterisco /></label>
                             <div className="input-con-icono">
                                 <span className="icono-campo">#</span>
                                 <input
@@ -96,6 +98,7 @@ function AltaPlantilla() {
                                     onChange={handleCodigo}
                                     placeholder="TRANS_REC"
                                     maxLength={50}
+                                    aria-required="true"
                                 />
                             </div>
                             <small className="hint">Sin espacios · solo mayúsculas</small>
@@ -103,7 +106,7 @@ function AltaPlantilla() {
 
                         {/* NOMBRE */}
                         <div className="campo-grupo">
-                            <label>NOMBRE</label>
+                            <label>NOMBRE<Asterisco /></label>
                             <div className="input-con-icono">
                                 <span className="icono-campo">Aa</span>
                                 <input
@@ -113,13 +116,14 @@ function AltaPlantilla() {
                                     onChange={handleChange}
                                     placeholder="Transferencia Recibida"
                                     maxLength={100}
+                                    aria-required="true"
                                 />
                             </div>
                         </div>
 
                         {/* MENSAJE BASE */}
                         <div className="campo-grupo">
-                            <label>MENSAJE BASE</label>
+                            <label>MENSAJE BASE<Asterisco /></label>
                             <div className="textarea-con-icono">
                                 <span className="icono-campo icono-textarea">M</span>
                                 <textarea
@@ -127,6 +131,7 @@ function AltaPlantilla() {
                                     value={form.mensajeBase}
                                     onChange={handleChange}
                                     rows={4}
+                                    aria-required="true"
                                     placeholder={"Escribe el contenido de la notificación.\nUsá variables para personalizar: {{usuario}}, {{monto}}, {{fecha}}, {{cuenta}}"}
                                 />
                             </div>

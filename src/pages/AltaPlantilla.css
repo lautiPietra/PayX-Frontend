@@ -72,12 +72,6 @@
     letter-spacing: 0.05em;
 }
 
-.requerido {
-    color: #ff6b1a;
-    font-weight: 400;
-    margin-left: 0.5rem;
-}
-
 .input-con-icono, .textarea-con-icono {
     display: flex;
     align-items: center;

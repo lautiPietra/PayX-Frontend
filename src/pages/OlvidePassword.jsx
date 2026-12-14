@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { solicitarResetPassword } from '../services/authService';
 import logoPayX from '../assets/payx-logo.png';
 import { IconMail, IconArrowLeft } from '../components/icons/Icons';
+import { MarcaObligatorio, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Recuperar.css';
 
 function OlvidePassword() {
@@ -71,8 +72,9 @@ function OlvidePassword() {
                 )}
 
                 <form onSubmit={handleSubmit} noValidate>
+                    <LeyendaObligatorios />
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconMail className="input-icon" />
                             <input
                                 type="email"
@@ -82,7 +84,9 @@ function OlvidePassword() {
                                     setEmail(e.target.value);
                                     if (error) setError(null);
                                 }}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {error && <p className="campo-error">{error}</p>}
                     </div>

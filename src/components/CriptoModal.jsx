@@ -4,6 +4,7 @@ import { obtenerCotizacionesCripto } from '../services/cotizacionCriptoService';
 import { crearOperacionCripto } from '../services/criptoService';
 import CriptoTicker from './CriptoTicker';
 import { excedeDecimales } from '../utils/montos';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './TransferModal.css';
 import './CriptoModal.css';
 
@@ -161,8 +162,10 @@ function CriptoModal({ abierto, onCerrar, tipo, perfil, onExito }) {
 
                                 <form onSubmit={handleSubmit} className="transfer-form-col" noValidate>
 
+                                    <LeyendaObligatorios />
+
                                     <div className="transfer-campo">
-                                        <label>Criptomoneda</label>
+                                        <label>Criptomoneda<Asterisco /></label>
                                         <div className="transfer-select-wrapper">
                                             <select value={monedaKey} onChange={(e) => cambiarMoneda(e.target.value)}>
                                                 {CRIPTOS_DISPONIBLES.map((key) => {
@@ -185,7 +188,7 @@ function CriptoModal({ abierto, onCerrar, tipo, perfil, onExito }) {
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>{esCompra ? 'Monto en pesos a destinar' : `Monto de ${monedaKey} a vender`}</label>
+                                        <label>{esCompra ? 'Monto en pesos a destinar' : `Monto de ${monedaKey} a vender`}<Asterisco /></label>
                                         <div className="transfer-monto-group">
                                             <span className="transfer-monto-simbolo">{simboloEntrada}</span>
                                             <input
@@ -196,6 +199,7 @@ function CriptoModal({ abierto, onCerrar, tipo, perfil, onExito }) {
                                                 placeholder="0"
                                                 value={monto}
                                                 onChange={(e) => setMonto(e.target.value)}
+                                                aria-required="true"
                                             />
                                             <button type="button" className="transfer-usar-todo" onClick={usarTodoElSaldo}>
                                                 Usar todo

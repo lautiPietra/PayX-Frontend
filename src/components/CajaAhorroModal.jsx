@@ -3,6 +3,7 @@ import { IconX, IconArrowLeft, IconCheck } from './icons/Icons';
 import { COLORES_CAJA, ICONOS_CAJA } from '../utils/cajaAhorroTemas';
 import { crearCajaAhorro, editarCajaAhorro } from '../services/cajaAhorroService';
 import { excedeDecimales } from '../utils/montos';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './TransferModal.css';
 import './CajaAhorroModal.css';
 
@@ -102,14 +103,17 @@ function CajaAhorroModal({ abierto, onCerrar, cajaExistente, onExito }) {
 
                         <form onSubmit={handleSubmit} className="transfer-form-col" noValidate>
 
+                            <LeyendaObligatorios />
+
                             <div className="transfer-campo">
-                                <label>Nombre</label>
+                                <label>Nombre<Asterisco /></label>
                                 <input
                                     type="text"
                                     maxLength={40}
                                     placeholder="Ej: Viaje a Bariloche"
                                     value={nombre}
                                     onChange={(e) => setNombre(e.target.value)}
+                                    aria-required="true"
                                 />
                             </div>
 
@@ -130,7 +134,7 @@ function CajaAhorroModal({ abierto, onCerrar, cajaExistente, onExito }) {
                             </div>
 
                             <div className="transfer-campo">
-                                <label>Color</label>
+                                <label>Color<Asterisco /></label>
                                 <div className="caja-modal-colores">
                                     {COLORES_CAJA.map((c) => (
                                         <button
@@ -148,7 +152,7 @@ function CajaAhorroModal({ abierto, onCerrar, cajaExistente, onExito }) {
                             </div>
 
                             <div className="transfer-campo">
-                                <label>Icono</label>
+                                <label>Icono<Asterisco /></label>
                                 <div className="caja-modal-iconos">
                                     {ICONOS_CAJA.map((entrada) => (
                                         <button

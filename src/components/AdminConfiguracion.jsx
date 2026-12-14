@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { obtenerConfiguracion, guardarConfiguracion } from '../services/adminService';
 import { normalizarTexto, validarValor, esCambio, formatearValor, textoDeValor } from '../utils/configuracionAdmin';
 import { IconAlertTriangle, IconCheck, IconRefreshCw } from './icons/Icons';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './AdminConfiguracion.css';
 
 const GRUPOS = [
@@ -121,6 +122,8 @@ function AdminConfiguracion() {
                 </div>
             )}
 
+            {datos && <LeyendaObligatorios />}
+
             {datos && GRUPOS.map((grupo) => (
                 <section key={grupo.codigo} className="config-grupo">
                     <h3 className="config-grupo-titulo">{grupo.titulo}</h3>
@@ -133,7 +136,7 @@ function AdminConfiguracion() {
                             const distintoDelDefecto = normalizarTexto(texto) !== textoDeValor(item.valorPorDefecto);
                             return (
                                 <div key={item.clave} className={`config-campo ${modificado ? 'modificado' : ''} ${mensajeError ? 'con-error' : ''}`}>
-                                    <label htmlFor={`config-${item.clave}`} className="config-etiqueta">{item.etiqueta}</label>
+                                    <label htmlFor={`config-${item.clave}`} className="config-etiqueta">{item.etiqueta}<Asterisco /></label>
                                     <div className="config-entrada">
                                         {item.unidad === '$' && <span className="config-unidad">$</span>}
                                         <input
@@ -146,6 +149,7 @@ function AdminConfiguracion() {
                                             disabled={!editable || guardando}
                                             aria-invalid={mensajeError ? 'true' : 'false'}
                                             aria-describedby={`config-ayuda-${item.clave}`}
+                                            aria-required="true"
                                             maxLength={15}
                                         />
                                         {item.unidad === '%' && <span className="config-unidad">%</span>}

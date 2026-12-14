@@ -4,6 +4,7 @@ import { login, loginConGoogle, reenviarCodigo } from '../services/authService';
 import { GOOGLE_CLIENT_ID } from '../config';
 import logoPayX from '../assets/payx-logo.png';
 import { IconMail, IconLock, IconEye, IconEyeOff } from '../components/icons/Icons';
+import { MarcaObligatorio, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Login.css';
 
 function Login() {
@@ -197,9 +198,10 @@ function Login() {
                 )}
 
                 <form className="login-form" onSubmit={handleSubmit} noValidate>
+                    <LeyendaObligatorios />
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconMail className="input-icon" />
                             <input
                                 type="email"
@@ -207,13 +209,15 @@ function Login() {
                                 placeholder="Correo electronico"
                                 value={formData.email}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.email && <p className="campo-error">{errores.email}</p>}
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconLock className="input-icon" />
                             <input
                                 type={mostrarPassword ? 'text' : 'password'}
@@ -222,7 +226,9 @@ function Login() {
                                 placeholder="Contrasena"
                                 value={formData.password}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                             <button
                                 type="button"
                                 className="password-toggle"

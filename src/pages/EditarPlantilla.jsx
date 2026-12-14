@@ -4,6 +4,7 @@ import axios from "axios";
 import { API_BASE_URL } from "../config";
 import Navbar from "../components/Navbar";
 import { IconArrowLeft, IconCheck, IconLock, IconAlertTriangle } from "../components/icons/Icons";
+import { Asterisco, LeyendaObligatorios } from "../components/CampoObligatorio";
 import "./EditarPlantilla.css";
 
 function EditarPlantilla() {
@@ -114,6 +115,7 @@ function EditarPlantilla() {
                     </div>
 
                     <form onSubmit={handleSubmit} className="editar-plantilla-form">
+                        <LeyendaObligatorios />
 
                         {/* Estado + ID */}
                         <div className="editar-top-bar">
@@ -143,7 +145,7 @@ function EditarPlantilla() {
 
                         {/* NOMBRE */}
                         <div className="campo-grupo">
-                            <label>NOMBRE</label>
+                            <label>NOMBRE<Asterisco /></label>
                             <div className="input-con-icono">
                                 <span className="icono-campo">Aa</span>
                                 <input
@@ -152,13 +154,14 @@ function EditarPlantilla() {
                                     value={form.nombre}
                                     onChange={handleChange}
                                     maxLength={100}
+                                    aria-required="true"
                                 />
                             </div>
                         </div>
 
                         {/* MENSAJE BASE */}
                         <div className="campo-grupo">
-                            <label>MENSAJE BASE</label>
+                            <label>MENSAJE BASE<Asterisco /></label>
                             <div className="textarea-con-icono">
                                 <span className="icono-campo icono-textarea">M</span>
                                 <textarea
@@ -166,6 +169,7 @@ function EditarPlantilla() {
                                     value={form.mensajeBase}
                                     onChange={handleChange}
                                     rows={4}
+                                    aria-required="true"
                                 />
                             </div>
                             <small className="hint">

@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { registrarUsuario } from '../services/authService';
 import logoPayX from '../assets/payx-logo.png';
 import { IconUser, IconMail, IconPhone, IconAtSign, IconIdCard, IconLock, IconEye, IconEyeOff } from '../components/icons/Icons';
+import { MarcaObligatorio, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Registro.css';
 
 function Registro() {
@@ -128,9 +129,10 @@ function Registro() {
                 )}
 
                 <form className="registro-form" onSubmit={handleSubmit} noValidate>
+                    <LeyendaObligatorios />
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconUser className="input-icon" />
                             <input
                                 type="text"
@@ -138,13 +140,15 @@ function Registro() {
                                 placeholder="Nombre completo"
                                 value={formData.nombreCompleto}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.nombreCompleto && <p className="campo-error">{errores.nombreCompleto}</p>}
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconMail className="input-icon" />
                             <input
                                 type="email"
@@ -152,13 +156,15 @@ function Registro() {
                                 placeholder="Correo electronico"
                                 value={formData.email}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.email && <p className="campo-error">{errores.email}</p>}
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconPhone className="input-icon" />
                             <input
                                 type="tel"
@@ -166,13 +172,15 @@ function Registro() {
                                 placeholder="Telefono"
                                 value={formData.telefono}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.telefono && <p className="campo-error">{errores.telefono}</p>}
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconAtSign className="input-icon" />
                             <input
                                 type="text"
@@ -180,13 +188,15 @@ function Registro() {
                                 placeholder="Nombre de usuario"
                                 value={formData.nombreUsuario}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.nombreUsuario && <p className="campo-error">{errores.nombreUsuario}</p>}
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconIdCard className="input-icon" />
                             <input
                                 type="text"
@@ -194,13 +204,15 @@ function Registro() {
                                 placeholder="DNI"
                                 value={formData.dni}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.dni && <p className="campo-error">{errores.dni}</p>}
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconLock className="input-icon" />
                             <input
                                 type={mostrarPassword ? 'text' : 'password'}
@@ -209,7 +221,9 @@ function Registro() {
                                 placeholder="Contrasena"
                                 value={formData.password}
                                 onChange={handleChange}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                             <button
                                 type="button"
                                 className="password-toggle"
