@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { IconX, IconArrowLeft, IconCheck, IconWallet, IconChevronDown, IconCalendar, IconPercent, IconFileText } from './icons/Icons';
 import { obtenerTasasPlazoFijo, crearPlazoFijo } from '../services/plazoFijoService';
 import { excedeDecimales } from '../utils/montos';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './TransferModal.css';
 import './PlazoFijoModal.css';
 
@@ -156,6 +157,8 @@ function PlazoFijoModal({ abierto, onCerrar, saldoDisponible, onExito, onVerMisP
 
                                 <form onSubmit={handleSubmit} className="transfer-form-col" noValidate>
 
+                                    <LeyendaObligatorios />
+
                                     <div className="transfer-modal-saldo">
                                         <span className="transfer-modal-saldo-icono"><IconWallet size={16} /></span>
                                         <span>Saldo disponible</span>
@@ -163,7 +166,7 @@ function PlazoFijoModal({ abierto, onCerrar, saldoDisponible, onExito, onVerMisP
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>Monto a depositar</label>
+                                        <label>Monto a depositar<Asterisco /></label>
                                         <div className="transfer-monto-group">
                                             <span className="transfer-monto-simbolo">$</span>
                                             <input
@@ -174,6 +177,7 @@ function PlazoFijoModal({ abierto, onCerrar, saldoDisponible, onExito, onVerMisP
                                                 placeholder="0,00"
                                                 value={monto}
                                                 onChange={(e) => setMonto(e.target.value)}
+                                                aria-required="true"
                                             />
                                             <button type="button" className="transfer-usar-todo" onClick={usarTodoElSaldo}>
                                                 Usar todo
@@ -182,7 +186,7 @@ function PlazoFijoModal({ abierto, onCerrar, saldoDisponible, onExito, onVerMisP
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>Plazo</label>
+                                        <label>Plazo<Asterisco /></label>
                                         <div className="transfer-select-wrapper">
                                             <select
                                                 value={plazoDias}

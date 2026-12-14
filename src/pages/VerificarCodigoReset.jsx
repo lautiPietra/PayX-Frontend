@@ -3,6 +3,7 @@ import { useLocation, useNavigate, Link} from 'react-router-dom';
 import { validarCodigoReset, solicitarResetPassword } from '../services/authService';
 import logoPayX from '../assets/payx-logo.png';
 import { IconArrowLeft } from '../components/icons/Icons';
+import { Asterisco, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Recuperar.css';
 
 function VerificarCodigoReset() {
@@ -124,6 +125,8 @@ function VerificarCodigoReset() {
                 )}
 
                 <form onSubmit={handleSubmit}>
+                    <LeyendaObligatorios />
+                    <p className="etiqueta-codigo">Código de verificación<Asterisco /></p>
                     <div className="codigo-inputs">
                         {codigo.map((digito, index) => (
                             <input
@@ -138,6 +141,7 @@ function VerificarCodigoReset() {
                                 onPaste={index === 0 ? handlePaste : undefined}
                                 className="codigo-input"
                                 autoComplete="one-time-code"
+                                aria-required="true"
                             />
                         ))}
                     </div>

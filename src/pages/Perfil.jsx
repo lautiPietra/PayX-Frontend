@@ -4,6 +4,7 @@ import { obtenerPerfil, actualizarPerfil, actualizarFotoPerfil, cambiarPassword 
 import { actualizarUsuarioGuardado } from '../services/authService';
 import Navbar from '../components/Navbar';
 import { IconFileText, IconUser, IconLock, IconPhone, IconAtSign, IconEye, IconEyeOff, IconCheck, IconArrowLeft, IconIdCard, IconAlertTriangle, IconEdit } from '../components/icons/Icons';
+import { Asterisco, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Perfil.css';
 
 const TIPOS_IMAGEN_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
@@ -322,9 +323,10 @@ function Perfil() {
                     )}
 
                     <form onSubmit={handleSubmitInfo} noValidate>
+                        <LeyendaObligatorios />
                         {!perfil.dni && (
                             <div className="perfil-campo">
-                                <label>DNI</label>
+                                <label>DNI<Asterisco /></label>
                                 <div className="perfil-input-group">
                                     <IconIdCard className="perfil-input-icon" size={16} />
                                     <input
@@ -334,6 +336,7 @@ function Perfil() {
                                         value={formInfo.dni}
                                         onChange={(e) => setFormInfo({ ...formInfo, dni: e.target.value.replace(/\D/g, '') })}
                                         maxLength={10}
+                                        aria-required="true"
                                     />
                                 </div>
                                 {erroresInfo.dni && <p className="campo-error">{erroresInfo.dni}</p>}
@@ -342,26 +345,28 @@ function Perfil() {
                         )}
 
                         <div className="perfil-campo">
-                            <label>Nombre de usuario</label>
+                            <label>Nombre de usuario<Asterisco /></label>
                             <div className="perfil-input-group">
                                 <IconUser className="perfil-input-icon" size={16} />
                                 <input
                                     type="text"
                                     value={formInfo.nombreUsuario}
                                     onChange={(e) => setFormInfo({ ...formInfo, nombreUsuario: e.target.value })}
+                                    aria-required="true"
                                 />
                             </div>
                             {erroresInfo.nombreUsuario && <p className="campo-error">{erroresInfo.nombreUsuario}</p>}
                         </div>
 
                         <div className="perfil-campo">
-                            <label>Alias</label>
+                            <label>Alias<Asterisco /></label>
                             <div className="perfil-input-group">
                                 <IconAtSign className="perfil-input-icon" size={16} />
                                 <input
                                     type="text"
                                     value={formInfo.alias}
                                     onChange={(e) => setFormInfo({ ...formInfo, alias: e.target.value })}
+                                    aria-required="true"
                                 />
                             </div>
                             {erroresInfo.alias && <p className="campo-error">{erroresInfo.alias}</p>}
@@ -370,13 +375,14 @@ function Perfil() {
                             </p>
                         </div>
                         <div className="perfil-campo">
-                            <label>Telefono</label>
+                            <label>Telefono<Asterisco /></label>
                             <div className="perfil-input-group">
                                 <IconPhone className="perfil-input-icon" size={16} />
                                 <input
                                     type="tel"
                                     value={formInfo.telefono}
                                     onChange={(e) => setFormInfo({ ...formInfo, telefono: e.target.value })}
+                                    aria-required="true"
                                 />
                             </div>
                             {erroresInfo.telefono && <p className="campo-error">{erroresInfo.telefono}</p>}
@@ -406,13 +412,14 @@ function Perfil() {
                     )}
 
                     <form onSubmit={handleSubmitPassword} noValidate>
+                        <LeyendaObligatorios />
                         {[
                             { name: 'passwordActual', label: 'Contrasena actual', placeholder: 'Tu contrasena actual', toggleKey: 'actual' },
                             { name: 'nuevaPassword', label: 'Nueva contrasena', placeholder: 'Tu nueva contrasena', toggleKey: 'nueva' },
                             { name: 'confirmacion', label: 'Confirmar nueva contrasena', placeholder: 'Confirma tu nueva contrasena', toggleKey: 'confirmacion' }
                         ].map((campo) => (
                             <div className="perfil-campo" key={campo.name}>
-                                <label>{campo.label}</label>
+                                <label>{campo.label}<Asterisco /></label>
                                 <div className="perfil-input-group">
                                     <IconLock className="perfil-input-icon" size={16} />
                                     <input
@@ -421,6 +428,7 @@ function Perfil() {
                                         value={formPassword[campo.name]}
                                         onChange={(e) => setFormPassword({ ...formPassword, [campo.name]: e.target.value })}
                                         className="con-toggle"
+                                        aria-required="true"
                                     />
                                     <button
                                         type="button"

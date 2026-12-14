@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { IconX, IconArrowLeft, IconWallet } from './icons/Icons';
 import { depositarEnCajaAhorro, retirarDeCajaAhorro } from '../services/cajaAhorroService';
 import { excedeDecimales } from '../utils/montos';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './TransferModal.css';
 
 function formatearMonto(valor) {
@@ -83,6 +84,8 @@ function MontoCajaModal({ abierto, onCerrar, caja, modo, saldoDisponible, onExit
 
                     <form onSubmit={handleSubmit} className="transfer-form-col" style={{ maxWidth: 420, margin: '0 auto' }} noValidate>
 
+                        <LeyendaObligatorios />
+
                         <div className="transfer-modal-saldo">
                             <span className="transfer-modal-saldo-icono"><IconWallet size={16} /></span>
                             <span>{esDeposito ? 'Saldo disponible en tu cuenta' : 'Saldo en la caja'}</span>
@@ -90,7 +93,7 @@ function MontoCajaModal({ abierto, onCerrar, caja, modo, saldoDisponible, onExit
                         </div>
 
                         <div className="transfer-campo">
-                            <label>Monto</label>
+                            <label>Monto<Asterisco /></label>
                             <div className="transfer-monto-group">
                                 <span className="transfer-monto-simbolo">$</span>
                                 <input
@@ -102,6 +105,7 @@ function MontoCajaModal({ abierto, onCerrar, caja, modo, saldoDisponible, onExit
                                     autoFocus
                                     value={monto}
                                     onChange={(e) => setMonto(e.target.value)}
+                                    aria-required="true"
                                 />
                                 <button type="button" className="transfer-usar-todo" onClick={usarTodoElSaldo}>
                                     Usar todo

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { resetearPassword } from '../services/authService';
 import logoPayX from '../assets/payx-logo.png';
 import { IconLock, IconEye, IconEyeOff } from '../components/icons/Icons';
+import { MarcaObligatorio, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Recuperar.css';
 
 function NuevaPassword() {
@@ -95,8 +96,9 @@ function NuevaPassword() {
                 )}
 
                 <form onSubmit={handleSubmit} noValidate>
+                    <LeyendaObligatorios />
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconLock className="input-icon" />
                             <input
                                 type={mostrarPassword ? 'text' : 'password'}
@@ -107,7 +109,9 @@ function NuevaPassword() {
                                     setPassword(e.target.value);
                                     if (errores.password) setErrores({ ...errores, password: null });
                                 }}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                             <button
                                 type="button"
                                 className="password-toggle"
@@ -120,7 +124,7 @@ function NuevaPassword() {
                     </div>
 
                     <div className="campo">
-                        <div className="input-group">
+                        <div className="input-group campo-requerido">
                             <IconLock className="input-icon" />
                             <input
                                 type={mostrarPassword ? 'text' : 'password'}
@@ -131,7 +135,9 @@ function NuevaPassword() {
                                     setConfirmacion(e.target.value);
                                     if (errores.confirmacion) setErrores({ ...errores, confirmacion: null });
                                 }}
+                                aria-required="true"
                             />
+                            <MarcaObligatorio />
                         </div>
                         {errores.confirmacion && <p className="campo-error">{errores.confirmacion}</p>}
                     </div>

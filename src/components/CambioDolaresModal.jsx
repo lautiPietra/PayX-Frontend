@@ -4,6 +4,7 @@ import { obtenerCotizacionDolar } from '../services/cotizacionService';
 import { crearCambioDolares } from '../services/cambioDolaresService';
 import CotizacionTicker from './CotizacionTicker';
 import { excedeDecimales } from '../utils/montos';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './TransferModal.css';
 import './CambioDolaresModal.css';
 
@@ -146,6 +147,8 @@ function CambioDolaresModal({ abierto, onCerrar, config, onExito }) {
 
                                 <form onSubmit={handleSubmit} className="transfer-form-col" noValidate>
 
+                                    <LeyendaObligatorios />
+
                                     <div className="transfer-modal-saldo">
                                         <span className="transfer-modal-saldo-icono"><IconWallet size={16} /></span>
                                         <span>{config.labelSaldo}</span>
@@ -153,7 +156,7 @@ function CambioDolaresModal({ abierto, onCerrar, config, onExito }) {
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>{config.labelInput}</label>
+                                        <label>{config.labelInput}<Asterisco /></label>
                                         <div className="transfer-monto-group">
                                             <span className="transfer-monto-simbolo">{config.simboloEntrada}</span>
                                             <input
@@ -164,6 +167,7 @@ function CambioDolaresModal({ abierto, onCerrar, config, onExito }) {
                                                 placeholder="0,00"
                                                 value={monto}
                                                 onChange={(e) => setMonto(e.target.value)}
+                                                aria-required="true"
                                             />
                                             <button type="button" className="transfer-usar-todo" onClick={usarTodoElSaldo}>
                                                 Usar todo

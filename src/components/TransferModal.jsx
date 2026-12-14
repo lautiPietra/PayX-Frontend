@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { IconX, IconArrowLeft, IconSend, IconCheck, IconWallet, IconChevronDown, IconClock, IconAlertTriangle } from './icons/Icons';
 import { crearTransferencia, resolverDestinatario } from '../services/transferenciaService';
 import { excedeDecimales } from '../utils/montos';
+import { Asterisco, LeyendaObligatorios } from './CampoObligatorio';
 import './TransferModal.css';
 
 const MOTIVOS = [
@@ -196,10 +197,11 @@ function TransferModal({ abierto, onCerrar, config, onExito, contactos = [], pre
                             <div className="transfer-page-grid">
 
                                 <form onSubmit={handleContinuar} className="transfer-form-col" noValidate>
+                                    <LeyendaObligatorios />
 
                                     {esCripto && (
                                         <div className="transfer-campo">
-                                            <label>Criptomoneda</label>
+                                            <label>Criptomoneda<Asterisco /></label>
                                             <div className="transfer-select-wrapper">
                                                 <select value={criptoSeleccionada} onChange={(e) => cambiarCripto(e.target.value)}>
                                                     {CRIPTOS_TRANSFERIBLES.map((key) => (
@@ -218,7 +220,7 @@ function TransferModal({ abierto, onCerrar, config, onExito, contactos = [], pre
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>¿A quién le transferís?</label>
+                                        <label>¿A quién le transferís?<Asterisco /></label>
                                         <div className="transfer-destinatario-wrapper">
                                             <input
                                                 type="text"
@@ -228,6 +230,7 @@ function TransferModal({ abierto, onCerrar, config, onExito, contactos = [], pre
                                                 onFocus={() => setSugerenciasAbiertas(true)}
                                                 onBlur={() => setTimeout(() => setSugerenciasAbiertas(false), 150)}
                                                 autoComplete="off"
+                                                aria-required="true"
                                             />
                                             {sugerenciasAbiertas && sugerencias.length > 0 && (
                                                 <ul className="transfer-sugerencias">
@@ -250,7 +253,7 @@ function TransferModal({ abierto, onCerrar, config, onExito, contactos = [], pre
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>Monto a transferir</label>
+                                        <label>Monto a transferir<Asterisco /></label>
                                         <div className="transfer-monto-group">
                                             <span className="transfer-monto-simbolo">{simbolo}</span>
                                             <input
@@ -261,6 +264,7 @@ function TransferModal({ abierto, onCerrar, config, onExito, contactos = [], pre
                                                 placeholder={esCripto ? '0' : '0,00'}
                                                 value={monto}
                                                 onChange={(e) => setMonto(e.target.value)}
+                                                aria-required="true"
                                             />
                                             <button type="button" className="transfer-usar-todo" onClick={usarTodoElSaldo}>
                                                 Usar todo
@@ -287,7 +291,7 @@ function TransferModal({ abierto, onCerrar, config, onExito, contactos = [], pre
                                     </div>
 
                                     <div className="transfer-campo">
-                                        <label>¿Cómo querés enviarla?</label>
+                                        <label>¿Cómo querés enviarla?<Asterisco /></label>
                                         <div className="transfer-tipo-opciones">
                                             <button
                                                 type="button"

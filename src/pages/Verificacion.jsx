@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { verificarCodigo, reenviarCodigo } from '../services/authService';
 import logoPayX from '../assets/payx-logo.png';
+import { Asterisco, LeyendaObligatorios } from '../components/CampoObligatorio';
 import './Verificacion.css';
 
 function Verificacion() {
@@ -164,6 +165,9 @@ function Verificacion() {
                 {/* Formulario */}
                 <form onSubmit={handleSubmit}>
 
+                    <LeyendaObligatorios />
+                    <p className="etiqueta-codigo">Código de verificación<Asterisco /></p>
+
                     {/* 6 inputs separados */}
                     <div className="codigo-inputs">
                         {codigo.map((digito, index) => (
@@ -179,6 +183,7 @@ function Verificacion() {
                                 onPaste={index === 0 ? handlePaste : undefined}
                                 className="codigo-input"
                                 autoComplete="one-time-code"
+                                aria-required="true"
                             />
                         ))}
                     </div>
